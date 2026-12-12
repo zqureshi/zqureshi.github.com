@@ -22,20 +22,15 @@ The Elsewhere footer holds all four social links. The email stays as plain text 
 
 ## Deploy to Cloudflare Workers
 
-Cloudflare Workers Static Assets serves `dist/` directly. No Worker JavaScript is needed. The included `wrangler.jsonc` has no domain mapping, so these commands publish to the account’s Workers address without switching `zqureshi.in`:
+Cloudflare Workers Builds deploys pushes to `master` from the repository root. The build command is empty and the deploy command is `npx wrangler deploy`. The `zqureshi-github-com` Worker serves `dist/` directly at [zqureshi.in](https://zqureshi.in/) and on [workers.dev](https://zqureshi-github-com.omg-wtf-cyou.workers.dev/).
+
+Check the deployment configuration locally before pushing.
 
 ```sh
-npx wrangler@4 login
-npx wrangler@4 deploy
+npx wrangler@4 deploy --dry-run
 ```
 
-Wrangler is only a deployment tool; it is not part of the website or a build dependency. See [Cloudflare’s Static Assets documentation](https://developers.cloudflare.com/workers/static-assets/).
-
-When ready to replace the existing website:
-
-1. Confirm the deployed page and links on the Workers address.
-2. Add `zqureshi.in` as a Custom Domain in the Worker’s settings. This requires the zone to be active in your Cloudflare account. Review existing DNS records before changing the website’s routing.
-3. Add `<link rel="canonical" href="https://zqureshi.in/">` and `<meta property="og:url" content="https://zqureshi.in/">` inside `<head>` in `dist/index.html`, then deploy again.
+The custom domain is configured in `wrangler.jsonc`. Manage the `www` redirect in Cloudflare’s zone rules and preserve both the path and query string.
 
 Keep `til.zqureshi.in` and any email DNS records intact when changing the root domain.
 
