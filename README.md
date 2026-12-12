@@ -1,64 +1,103 @@
-# Zeeshan Qureshi
+<p align="right">
+  <a href="#work">Work</a> ·
+  <a href="#shopify-systems">Systems</a> ·
+  <a href="#about">About</a> ·
+  <a href="#elsewhere">Elsewhere</a>
+</p>
 
-A single static homepage with local fonts, two illustrations, embedded CSS and small inline scripts. No tracking, third-party asset requests, framework, or build step.
+<img align="right" src="dist/bay.webp" width="45%" alt="An engraving of the Golden Gate Bridge seen from the Marin Headlands.">
 
-## Edit and preview
+# [Zeeshan *Qureshi*](https://zqureshi.in/)
 
-Edit `dist/index.html` directly. Serve `dist/` as the web root so all asset paths resolve.
+I build data infrastructure, developer tools, and engineering teams.
 
-```sh
-python3 -m http.server 8000 --directory dist
-```
+San Francisco, CA
 
-The five Shopify entries use native HTML disclosures. Direct links such as `/#monorail` and `/#seamster` open the relevant section. The Hudi note works on hover, focus, and tap. Press Escape or click outside to dismiss it.
+<br clear="right">
 
-When there's no saved preference, the page opens in light mode from 8 a.m. until 8 p.m. in the visitor's local time and dark mode otherwise. The sun or moon button switches themes immediately and saves the choice in the browser. The theme stays the same while the page is open. The clock always shows San Francisco time.
+## Work
 
-The Elsewhere footer holds all four social links. The email stays as plain text with italic separators. There is no address link or hidden machine-readable address.
+### [Composio](https://composio.dev/) · Current
 
-## Artwork and fonts
+I lead engineering across San Francisco and India.
 
-- The Golden Gate Bridge and the Lucknow, Toronto, and San Francisco stamps use two local WebP files. The browser loads the stamp strip lazily.
-- Newsreader and Inter are self-hosted Latin subsets. Their SIL Open Font License files are in `dist/type/`. The monogram is outlined from Newsreader Italic.
-- The three inline company marks come from Gil Barbara’s SVG Logos collection via Iconify, published under CC0. The brands belong to their respective owners.
+### dbt Labs
 
-## Deploy to Cloudflare Workers
+I led dbt open source and set up the company’s India offices.
 
-Cloudflare Workers Builds deploys pushes to `master` from the repository root. The build command is empty and the deploy command is `npx wrangler deploy`. The `zqureshi-github-com` Worker serves `dist/` directly at [zqureshi.in](https://zqureshi.in/).
+### Shopify
 
-`wrangler.jsonc` disables the production `workers.dev` address and per-version URLs. Manage branch previews separately in Workers Builds under **Settings → Build → Branch control**.
+I spent most of my twenties building data infrastructure at Shopify. I worked with Spark, Kafka, Presto, Parquet, dbt, Nginx, OpenResty, K8s, eBPF, and Hudi[^hudi].
 
-Check the deployment configuration locally before pushing.
+[^hudi]: We explored Hudi with Vinoth and the Uber team early on, but never fully deployed it in production at Shopify.
 
-```sh
-npx wrangler@4 deploy --dry-run
-```
+Earlier in my career, I worked at **AWS** and **Google**.
 
-The custom domain is configured in `wrangler.jsonc`. Manage the `www` redirect in Cloudflare’s zone rules and preserve both the path and query string.
+## Shopify systems
 
-Keep `til.zqureshi.in` and any email DNS records intact when changing the root domain.
+<details>
+<summary><strong>Monorail</strong> · Structured logging</summary>
 
-Cloudflare serves and caches the static assets. HTML keeps Cloudflare’s default browser revalidation behavior; the favicon has a one-day browser cache. Avoid adding immutable caching to the unversioned HTML. Unknown routes use `dist/404.html`.
+I built Shopify’s structured logging system. It became the foundation for [GDPR and CCPA compliance](https://shopify.engineering/managing-pii-shopify-scale) across our streaming data.
 
-## Files
+We generated SDKs for Ruby, Go, Python, and TypeScript. Our edge SDK also exposed a pixel endpoint that worked from any language. I worked with the privacy team on how to tokenize and redact data, and they implemented those changes.
 
-- `dist/index.html`: homepage, styles, and interactions.
-- `dist/favicon.svg`: outlined ZQ monogram.
-- `dist/404.html`: missing-page fallback.
-- `dist/_headers`: static response headers.
-- `wrangler.jsonc`: Cloudflare Workers deployment configuration.
+[Monorail at Shopify Engineering](https://shopify.engineering/shopify-made-patterns-in-our-rails-apps)
 
-## Project references
+</details>
 
-Each Shopify entry links to public references. The descriptions of Zeeshan’s involvement come from his supplied biography; these links provide background on the systems.
+<details>
+<summary><strong>Trekkie</strong> · Storefront analytics</summary>
 
-- Monorail: [Shopify-Made Patterns in Our Rails Apps](https://shopify.engineering/shopify-made-patterns-in-our-rails-apps), Shopify Engineering, July 13, 2021. Includes Monorail’s schemas, versioning, and Kafka contracts.
-- Monorail privacy architecture: [Schematizing Deletion at Scale](https://shopify.engineering/managing-pii-shopify-scale), Shopify Engineering, June 10, 2021. Describes schema-based privacy handling, tokenization, and redaction. The GDPR/CCPA scope, SDK support, and personal contribution wording were supplied and approved by Zeeshan; the public post documents the underlying architecture.
-- Trekkie: [Real “Oh, damn!” moments from data engineers](https://medium.com/bigeye/real-oh-damn-moments-from-data-engineers-d900f1961c14), Bigeye, October 11, 2022. Quotes Zeeshan describing Trekkie; this is an article mention rather than a dedicated technical write-up. The tracking-pixel interface, per-store bundles, clickstream funnel workflow, and transition to Monorail wording were supplied and approved by Zeeshan.
-- Seamster: [How to Build a Production Grade Workflow with SQL Modelling](https://shopify.engineering/build-production-grade-workflow-sql-modelling), Shopify Engineering, November 19, 2020.
-- Seamster podcast: [How Shopify Is Building Their Production Data Warehouse Using DBT](https://www.dataengineeringpodcast.com/episodepage/how-shopify-is-building-their-production-data-warehouse-using-dbt), Data Engineering Podcast, episode 171, February 9, 2021. Features Zeeshan Qureshi and Michelle Ark.
-- Merlin: [The Magic of Merlin: Shopify’s New Machine Learning Platform](https://shopify.engineering/merlin-shopify-machine-learning-platform), Shopify Engineering, April 6, 2022.
-- Slinky: [ARIA 2018 research showcase, PDF page 31](https://www.cs.toronto.edu/dcs/graddocs/mscac/ARIA_2018.pdf#page=31), University of Toronto. The Slinky abstract describes an in-memory behavioral query engine and names Zeeshan as the industry supervisor.
-- Slinky patent 1: [US11341146B2](https://patents.google.com/patent/US11341146B2/en), funnel queries across multiple data partitions.
-- Slinky patent 2: [US11341149B2](https://patents.google.com/patent/US11341149B2/en), bitmap filtering for funnel queries.
-- Hudi: [Apache incubation proposal](https://cwiki.apache.org/confluence/spaces/INCUBATOR/pages/109454828/HudiProposal). The tooltip wording about collaboration and the extent of Shopify’s deployment was supplied and approved by Zeeshan.
+I built Shopify’s storefront analytics system. Trekkie gave us one interface for tracking pixels and used tree shaking to ship only the JavaScript each store needed.
+
+Data scientists could click through a storefront to define a funnel, then compare it with live clickstream data. Trekkie collected clicks, scrolls, and page changes for analysis after the fact.
+
+With Monorail, we defined events up front, annotated each field with its type and privacy requirements, and collected only what we needed.
+
+[On building Trekkie, in Bigeye](https://medium.com/bigeye/real-oh-damn-moments-from-data-engineers-d900f1961c14)
+
+</details>
+
+<details>
+<summary><strong>Seamster</strong> · SQL modeling with dbt</summary>
+
+I built Shopify’s SQL modeling system on top of dbt in collaboration with the dbt team. Michelle Ark and I talked about that work on the [Data Engineering Podcast](https://www.dataengineeringpodcast.com/episodepage/how-shopify-is-building-their-production-data-warehouse-using-dbt).
+
+[How we modeled data at Shopify](https://shopify.engineering/build-production-grade-workflow-sql-modelling)
+
+</details>
+
+<details>
+<summary><strong>Merlin</strong> · Machine learning platform</summary>
+
+I kicked off Merlin, Shopify’s second-generation machine learning platform.
+
+[The Magic of Merlin](https://shopify.engineering/merlin-shopify-machine-learning-platform)
+
+</details>
+
+<details>
+<summary><strong>Slinky</strong> · Real-time query engine · Research</summary>
+
+Michelle Ark and I worked on an in-memory query engine that let us slice behavioral data and compare funnels in real time.
+
+[Research abstract (PDF)](https://www.cs.toronto.edu/dcs/graddocs/mscac/ARIA_2018.pdf#page=31) · Patents [1](https://patents.google.com/patent/US11341146B2/en "Funnel queries across multiple data partitions") and [2](https://patents.google.com/patent/US11341149B2/en "Bitmap filtering for funnel queries")
+
+</details>
+
+## About
+
+<img align="right" src="dist/cities.webp" width="34%" alt="Rumi Darwaza in Lucknow, the Toronto waterfront, and San Francisco’s Painted Ladies.">
+
+I grew up in Lucknow, India. I studied computer science at the University of Toronto and spent most of my adult life in the city.
+
+I now call San Francisco home.
+
+<br clear="right">
+
+## Elsewhere
+
+[GitHub](https://github.com/zqureshi) · [LinkedIn](https://www.linkedin.com/in/zeeshanq/) · [Twitter](https://x.com/zeeshanq) · [Notes](https://til.zqureshi.in/)
+
+mail *at* zqureshi *dot* in
