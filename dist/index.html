@@ -18,17 +18,17 @@
   <link rel="preload" href="/type/text.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     (() => {
-      const preference = matchMedia('(prefers-color-scheme: dark)');
       let override;
       try { override = localStorage.getItem('zq-theme') } catch {}
+      const hour = new Date().getHours();
+      const initialTheme = hour >= 8 && hour < 20 ? 'light' : 'dark';
       const paint = () => {
-        const theme = override || (preference.matches ? 'dark' : 'light');
+        const theme = override || initialTheme;
         document.documentElement.dataset.theme = theme;
         document.querySelector('[name="theme-color"]').content = theme === 'light' ? '#faf9f6' : '#111c2a';
         document.querySelector('.mode')?.setAttribute('aria-pressed', String(theme === 'dark'));
       };
       paint();
-      preference.addEventListener('change', paint);
       addEventListener('DOMContentLoaded', () => {
         const mode = document.querySelector('.mode');
         mode.hidden = false;

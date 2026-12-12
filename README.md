@@ -10,7 +10,9 @@ Edit `dist/index.html` directly. Serve `dist/` as the web root so all asset path
 python3 -m http.server 8000 --directory dist
 ```
 
-The five Shopify entries use native HTML disclosures. Direct links such as `/#monorail` and `/#seamster` open the relevant section. The Hudi note works on hover, focus, and tap. Press Escape or click outside to dismiss it. The page follows the system theme until the visitor uses the theme button. It stores only this local preference. The clock uses the browser's built-in Pacific time zone data.
+The five Shopify entries use native HTML disclosures. Direct links such as `/#monorail` and `/#seamster` open the relevant section. The Hudi note works on hover, focus, and tap. Press Escape or click outside to dismiss it.
+
+When there's no saved preference, the page opens in light mode from 8 a.m. until 8 p.m. in the visitor's local time and dark mode otherwise. The sun or moon button switches themes immediately and saves the choice in the browser. The theme stays the same while the page is open. The clock always shows San Francisco time.
 
 The Elsewhere footer holds all four social links. The email stays as plain text with italic separators. There is no address link or hidden machine-readable address.
 
