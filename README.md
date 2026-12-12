@@ -22,7 +22,9 @@ The Elsewhere footer holds all four social links. The email stays as plain text 
 
 ## Deploy to Cloudflare Workers
 
-Cloudflare Workers Builds deploys pushes to `master` from the repository root. The build command is empty and the deploy command is `npx wrangler deploy`. The `zqureshi-github-com` Worker serves `dist/` directly at [zqureshi.in](https://zqureshi.in/) and on [workers.dev](https://zqureshi-github-com.omg-wtf-cyou.workers.dev/).
+Cloudflare Workers Builds deploys pushes to `master` from the repository root. The build command is empty and the deploy command is `npx wrangler deploy`. The `zqureshi-github-com` Worker serves `dist/` directly at [zqureshi.in](https://zqureshi.in/).
+
+`wrangler.jsonc` disables the production `workers.dev` address and per-version URLs. Manage branch previews separately in Workers Builds under **Settings → Build → Branch control**.
 
 Check the deployment configuration locally before pushing.
 

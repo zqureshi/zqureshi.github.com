@@ -1,7 +1,8 @@
 {
   "name": "zqureshi-github-com",
   "compatibility_date": "2026-11-10",
-  "workers_dev": true,
+  "workers_dev": false,
+  "preview_urls": false,
   "routes": [
     { "pattern": "zqureshi.in", "custom_domain": true }
   ],
