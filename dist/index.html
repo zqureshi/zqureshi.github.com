@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Zeeshan Qureshi — Engineering &amp; infrastructure</title>
+  <meta name="description" content="I lead engineering at Composio across San Francisco and India. Previously I led dbt open source and built data infrastructure at Shopify.">
+  <meta property="og:title" content="Zeeshan Qureshi">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Engineering at Composio, open source at dbt Labs, and the systems I built at Shopify.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/type/news.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/type/news-i.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/type/text.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (() => {
+      const preference = matchMedia('(prefers-color-scheme: dark)');
+      let override;
+      try { override = localStorage.getItem('zq-theme') } catch {}
+      const paint = () => {
+        const theme = override || (preference.matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('[name="theme-color"]').content = theme === 'light' ? '#faf9f6' : '#111c2a';
+        document.querySelector('.mode')?.setAttribute('aria-pressed', String(theme === 'dark'));
+      };
+      paint();
+      preference.addEventListener('change', paint);
+      addEventListener('DOMContentLoaded', () => {
+        const mode = document.querySelector('.mode');
+        mode.hidden = false;
+        paint();
+        mode.addEventListener('click', () => {
+          override = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          try { localStorage.setItem('zq-theme', override) } catch {}
+          paint();
+        });
+      });
+    })();
+  </script>
+  <style>
+    @font-face{font-family:News;src:url(/type/news.woff2) format('woff2');font-weight:400;font-display:swap}
+    @font-face{font-family:News;src:url(/type/news-i.woff2) format('woff2');font-style:italic;font-weight:400;font-display:swap}
+    @font-face{font-family:Inter;src:url(/type/text.woff2) format('woff2');font-weight:400 620;font-display:swap}
+    :root {
+      color-scheme: light;
+      --paper:#faf9f6; --ink:#192e4a; --body:#3d4959; --muted:#5c6b7d;
+      --rule:#c6cdd3; --hair:#dfe1e1; --link:#264f7b; --tint:#edf0f1;
+      --live:#2e765e; --serif:News,Georgia,"Times New Roman",serif;
+      --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+      --side:clamp(1.4rem,6vw,5.25rem);
+    }
+    :root[data-theme=dark] {
+      color-scheme:dark; --paper:#111c2a; --ink:#eef3fc; --body:#c8d3e3; --muted:#a8b8cc;
+      --rule:#435468; --hair:#303d4f; --link:#b7d6fb; --tint:#213248; --live:#90d5b5;
+    }
+    * {box-sizing:border-box}
+    [hidden] {display:none!important}
+    html {background:var(--paper);scroll-padding-top:1.25rem;-webkit-text-size-adjust:100%}
+    body {margin:0;color:var(--body);font:400 1.03rem/1.65 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.012em;-webkit-font-smoothing:antialiased}
+    h1,h2,h3,p,figure,ul {margin:0}
+    h1,h2,h3 {color:var(--ink);font-weight:400}
+    h1,h2 {font-family:var(--serif)}
+    p {text-wrap:pretty}
+    a {color:var(--link);text-decoration-color:color-mix(in srgb,currentColor 40%, transparent);text-decoration-thickness:1px;text-underline-offset:.22em}
+    button {padding:0;margin:0;border:0;background:none;color:inherit;cursor:pointer;font:inherit;letter-spacing:inherit}
+    a,button,summary {touch-action:manipulation}
+    a:hover {text-decoration-color:currentColor}
+    :focus-visible {outline:2px solid var(--link);outline-offset:5px;border-radius:3px}
+    ::selection {background:#cee0f4;color:#182d47}
+    .shell {width:min(68.5rem,100% - 2 * var(--side));margin-inline:auto}
+    .skip {position:fixed;z-index:4;top:-10rem;left:1rem;padding:.6rem 1rem;background:var(--paper)}
+    .skip:focus {top:.5rem}
+    .mast {display:flex;align-items:center;justify-content:space-between;padding-top:1.7rem;color:var(--ink)}
+    .mark {display:inline-flex;text-decoration:none;color:var(--ink);align-items:center;min-height:3rem}
+    .mark svg {display:block;height:2.8rem;width:3.6rem;overflow:visible;fill:currentColor}
+    .mast nav,.menu {display:flex;align-items:center}
+    .menu {list-style:none;gap:clamp(1.4rem,2.9vw,2.5rem);padding:0}
+    .menu a {display:flex;align-items:center;min-height:2.75rem;color:var(--body);font-size:.93rem;font-weight:480;letter-spacing:-.018em;text-decoration:none;position:relative}
+    .menu a::after {position:absolute;content:'';left:0;right:0;bottom:.38rem;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .15s}
+    .menu a:hover::after,.menu a:focus-visible::after {transform:scaleX(1)}
+    .divider {height:1.1rem;border-left:1px solid var(--rule);margin:0 1.1rem 0 2rem}
+    .mode {display:grid;place-items:center;width:2.75rem;height:2.75rem;margin-right:-.65rem;border-radius:50%}
+    .mode:hover {background:var(--tint)}
+    .mode svg {width:1.33rem;height:1.33rem;stroke-width:1.5}
+    .sun,[data-theme=dark] .moon {display:none}
+    [data-theme=dark] .sun {display:block}
+    .hero {display:grid;grid-template-columns:50% 50%;align-items:center;position:relative;padding:clamp(4.2rem,6.2vw,6rem) 0 clamp(4.3rem,6vw,5.8rem)}
+    .hero-copy {position:relative;z-index:1}
+    h1 {font-size:clamp(3.6rem,5.7vw,5.2rem);letter-spacing:-.058em;line-height:1.08;white-space:nowrap;margin-left:-.035em}
+    h1 em {font-weight:400;letter-spacing:-.055em}
+    .pitch {font-size:clamp(1.27rem,1.7vw,1.48rem);letter-spacing:-.035em;line-height:1.49;max-width:20em;margin-top:1rem;text-wrap:pretty}
+    .location {display:flex;align-items:center;gap:.51rem;margin-top:1.6rem;font-size:.9rem;line-height:1.5;color:var(--muted)}
+    .location svg {width:1.06rem;height:1.06rem;stroke-width:1.65}
+    .local {display:inline-flex;align-items:center;gap:.69rem;font-variant-numeric:tabular-nums}
+    .local:before {content:'';background:currentColor;border-radius:50%;width:3px;height:3px;margin-left:.13rem;opacity:.7}
+    .view {width:104%;margin-left:-1%;filter:contrast(1.04);mix-blend-mode:multiply;display:block;height:auto}
+    [data-theme=dark] .view {filter:contrast(1.04) invert(1) hue-rotate(180deg) saturate(.67);mix-blend-mode:screen}
+    .chapter {display:grid;grid-template-columns:24.5% minmax(0,1fr);border-top:1px solid var(--rule);padding:2.88rem 0 3.1rem}
+    h2 {font-size:clamp(2rem,2.5vw,2.43rem);line-height:1.15;letter-spacing:-.04em}
+    .chapter h2 {position:relative;top:.1rem}
+    .job {display:grid;grid-template-columns:2rem minmax(0,1fr);gap:1.15rem}
+    .job+.job,.earlier {margin-top:1.67rem;padding-top:1.7rem;border-top:1px solid var(--hair)}
+    .logo {justify-self:center;align-self:start;margin-top:.06rem;display:block}
+    .composio {width:1.68rem;height:1.95rem;fill:var(--ink)}
+    .dbt {width:1.72rem;height:1.72rem;margin-top:.1rem}
+    .shopify {width:1.72rem;height:1.95rem;margin-top:0}
+    .job h3 {font-size:1.28rem;line-height:1.42;display:flex;align-items:center;gap:.95rem;letter-spacing:-.037em;font-weight:555}
+    .job h3 a {color:inherit;text-decoration:none}
+    .job h3 a:hover {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+    .current {display:inline-flex;gap:.4rem;font-size:.84rem;letter-spacing:0;color:var(--live);align-items:center;font-weight:480}
+    .current:before {content:'';width:.42rem;height:.42rem;border-radius:50%;background:var(--live)}
+    .job p {margin-top:.42rem;max-width:45rem}
+    .tech {position:relative}
+    .tooltip-trigger {position:relative;color:var(--link);text-decoration:underline dotted;text-underline-offset:.24em;cursor:help}
+    .tip {position:absolute;max-width:100%;width:21.5rem;z-index:3;border-radius:.45rem;line-height:1.58;padding:.93rem 1.13rem;background:var(--ink);color:var(--paper);font-size:.94rem;letter-spacing:0;box-shadow:0 4px 24px #0a203624}
+    .tip:before {content:'';position:absolute;inset:-.6rem 0 auto;height:.7rem}
+    .earlier {display:flex;align-items:center;gap:1.15rem}
+    .earlier .small-mark {width:2rem;display:grid;place-items:center;flex-shrink:0;color:var(--muted)}
+    .small-mark svg {width:1.6rem;height:1.6rem}
+    .earlier strong {font-weight:550;color:var(--ink)}
+    .projects {padding-bottom:2.35rem}
+    .projects h2 {top:.44rem;max-width:6.8em;text-wrap:balance}
+    .index {margin-top:-.72rem}
+    .entry {border-bottom:1px solid var(--hair)}
+    .entry:last-child {border:0}
+    summary {display:grid;grid-template-columns:11rem 1fr 1.8rem;gap:1rem;align-items:center;min-height:4.65rem;cursor:pointer;padding:.92rem 0;list-style:none}
+    summary::-webkit-details-marker {display:none}
+    .entry-name {font-family:var(--serif);font-size:1.66rem;letter-spacing:-.033em;color:var(--ink);line-height:1.15;padding-top:.2em}
+    .entry-name,.expander,.menu a,.mode {transition:color .15s,background .15s}
+    .entry-type {color:var(--muted);font-size:.98rem}
+    .expander {display:grid;place-items:center;justify-self:end;width:1.8rem;height:1.8rem;border-radius:50%;color:var(--link)}
+    .expander:before,.expander:after {content:'';grid-area:1/1;width:14px;height:1.4px;background:currentColor}
+    .expander:after {transform:rotate(90deg)}
+    details[open] .expander:after {display:none}
+    summary:hover .expander,summary:focus-visible .expander,details[open] .expander {background:var(--tint)}
+    summary:hover .entry-name {color:var(--link)}
+    .story {max-width:42rem;padding:.1rem 1.9rem 1.9rem 0}
+    .story p+p {margin-top:.78rem}
+    .story .references {display:flex;align-items:center;flex-wrap:wrap;gap:.25rem 1.5rem;margin-top:1rem;font-size:.93rem}
+    .references a {padding:.24rem 0}
+    .patents {font-size:.88rem;white-space:nowrap}
+    .about-flex {display:flex;justify-content:space-between;align-items:center;gap:2rem}
+    .bio {max-width:27rem}
+    .bio p+p {margin-top:.8rem}
+    .stamps {display:flex;align-items:center;padding:.45rem .35rem .45rem 0;flex:none}
+    .stamp {display:block;filter:drop-shadow(0 1px 1.5px #1020392e)}
+    .stamp span {display:block;background:#fffcf3;padding:8px}
+    .stamp img {width:5.6rem;height:auto;aspect-ratio:1;object-fit:cover;display:block}
+    .stamp:first-child {transform:rotate(-8deg);z-index:1}
+    .stamp:first-child img {object-position:left}
+    .stamp+.stamp {margin-left:-.48rem}
+    .stamp:nth-child(2) {transform:translateY(.15rem) rotate(4deg);z-index:2}
+    .stamp:nth-child(2) img {object-position:center}
+    .stamp:last-child {transform:translateY(-.35rem) rotate(-4deg)}
+    .stamp:last-child img {object-position:right}
+    .elsewhere {align-items:start;padding-bottom:4.3rem}
+    .contact {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:1rem 2rem}
+    .social {display:flex;flex-wrap:wrap;align-items:center;column-gap:1.65rem;font-size:1rem}
+    .social a {padding:.32rem 0}
+    .email {font: .95rem/1.5 var(--mono);letter-spacing:-.025em;color:var(--ink)}
+    .email i {font:italic 1.16rem/1 var(--serif);color:var(--muted);letter-spacing:0}
+    .stamp span {
+      mask:linear-gradient(#000 0 0) center/calc(100% - 7px) calc(100% - 7px) no-repeat,
+        radial-gradient(circle at 50% 0,transparent 1.6px,#000 1.95px) top/7px 4px round no-repeat,
+        radial-gradient(circle at 50% 100%,transparent 1.6px,#000 1.95px) bottom/7px 4px round no-repeat,
+        radial-gradient(circle at 0 50%,transparent 1.6px,#000 1.95px) left/4px 7px no-repeat round,
+        radial-gradient(circle at 100% 50%,transparent 1.6px,#000 1.95px) right/4px 7px no-repeat round;
+    }
+    @media(max-width:68rem) {
+      .shell {width:calc(100% - 2 * var(--side))}
+      .hero {grid-template-columns:52% 48%}
+      .chapter {grid-template-columns:22% minmax(0,1fr)}
+      .stamp img {width:4.6rem}
+      .stamp span {padding:7px}
+      .about-flex {gap:1.6rem}
+      .chapter h2 {font-size:1.97rem}
+      .story {padding-right:1.2rem}
+    }
+    @media(max-width:54rem) {
+      :root {--side:2rem}
+      body {font-size:1rem}
+      .mast {padding-top:1.25rem}
+      .hero {padding:4rem 0;grid-template-columns:54% 46%}
+      h1 {font-size:6.3vw}
+      .pitch {font-size:1.2rem;max-width:18em}
+      .view {width:107%;margin-left:-4%}
+      .chapter {display:block;padding:2.3rem 0 2.6rem}
+      .chapter h2 {top:0;margin-bottom:1.7rem;font-size:2.05rem}
+      .projects {padding-bottom:1.6rem}
+      .projects h2 {margin-bottom:1.1rem;max-width:none}
+      .job+.job,.earlier {margin-top:1.4rem;padding-top:1.4rem}
+      .contact {gap:1rem 2rem}
+    }
+    @media(max-width:42rem) {
+      :root {--side:clamp(1.25rem,6vw,2rem)}
+      .mast {padding-top:1.1rem}
+      .system-nav {display:none}
+      .mark {min-height:2.75rem}
+      .mark svg {width:2.9rem;height:2.35rem}
+      .menu {gap:clamp(1rem,4.8vw,2rem)}
+      .menu a {font-size:.91rem;min-height:2.75rem}
+      .divider {margin-inline:1.2rem .65rem}
+      .mode {margin-right:-.65rem}
+      .mode svg {width:1.2rem;height:1.2rem}
+      .hero {display:block;padding:3.3rem 0 2rem}
+      h1 {font-size:clamp(2.5rem,11.2vw,4.45rem);line-height:1.08}
+      .pitch {font-size:clamp(1.15rem,4.7vw,1.36rem);letter-spacing:-.023em;max-width:21em;line-height:1.45;margin-top:.8rem}
+      .location {font-size:.86rem;margin-top:1.08rem}
+      .view {width:100%;margin:1.5rem auto 0;max-width:28rem}
+      .chapter {padding:2rem 0 2.35rem}
+      .chapter h2 {font-size:2rem;margin:0 0 1.6rem}
+      .job {gap:.85rem;grid-template-columns:1.7rem minmax(0,1fr)}
+      .job h3 {font-size:1.16rem;gap:.83rem}
+      .job p {margin-top:.4rem}
+      .job .logo {width:1.44rem;height:1.66rem;margin-top:0}
+      .job .dbt {width:1.47rem;height:1.47rem;margin-top:.08rem}
+      .earlier {gap:.85rem;align-items:flex-start}
+      .earlier .small-mark {width:1.7rem}
+      .small-mark svg {width:1.38rem;margin-top:.02rem}
+      .projects h2 {margin-bottom:1.28rem}
+      .projects {padding-bottom:1.1rem}
+      summary {grid-template-columns:1fr 2.6rem;gap:.25rem 1rem;padding:1.1rem 0 1.18rem}
+      .entry-name {font-size:1.47rem;grid-area:1/1;padding:0}
+      .entry-type {font-size:.9rem;grid-area:2/1;line-height:1.4}
+      .expander {grid-area:1/2/3/3}
+      .story {padding:.05rem 0 1.65rem}
+      .about-flex {display:block}
+      .stamps {padding:0;margin-top:1.9rem;justify-content:center}
+      .stamp img {width:clamp(4.5rem,20vw,6.5rem)}
+      .stamp span {padding:7px}
+      .stamp+.stamp {margin-left:-.25rem}
+      .about {padding-bottom:2.8rem}
+      .social {gap:.25rem clamp(1rem,5vw,2rem)}
+      .elsewhere {padding-bottom:3rem}
+      .elsewhere h2 {margin-bottom:.9rem}
+      .contact {display:block}
+      .email {margin-top:1.05rem}
+    }
+    @media(max-width:24rem) {
+      .mark svg {width:2.46rem}
+      .menu {gap:.95rem}
+      .menu a {font-size:.86rem}
+      .divider {margin-inline:.8rem .25rem}
+      .social {font-size:.95rem;column-gap:1rem}
+      .hero {padding-top:2.45rem}
+      .location {font-size:.81rem}
+      h1 {font-size:11vw}
+    }
+    @media(prefers-reduced-motion:reduce) {*{transition:none!important}}
+    @media print {
+      :root,:root[data-theme] {--paper:white;--ink:#111;--body:#222;--link:#222;--muted:#444;--rule:#bbb;--hair:#eee;--live:#333;color-scheme:light}
+      .mast, .view, .expander,.local,.stamps,.skip,.tip {display:none!important}
+      .hero,.chapter {display:block;padding:1.4rem 0}
+      .chapter h2 {margin-bottom:1.3rem}
+      details::details-content {content-visibility:visible}
+      details, .job {break-inside:avoid}
+      summary {min-height:0;padding:.7rem 0}
+      .story {padding-bottom:.85rem}
+      .shell {width:auto}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell" id="top">
+    <header class="mast">
+      <a href="#top" class="mark" aria-label="Zeeshan Qureshi, home"><svg viewBox="-45 -1535 2840 2050" aria-hidden="true"><path d="M1476 -1393 1469 -1368 286 -41 209 -76H899L1198 -402L1227 -390L1023 57H1004L892 0H-4L3 -25L1187 -1354L1331 -1317H605L290 -985L263 -1002L480 -1459H498L608 -1393ZM1909 270 1482 -76Q1420 -127 1377 -191Q1333 -256 1310 -337Q1287 -418 1287 -517Q1287 -653 1328 -785Q1369 -916 1445 -1030Q1521 -1144 1626 -1231Q1730 -1318 1858 -1367Q1986 -1416 2131 -1416Q2301 -1416 2423 -1350Q2544 -1285 2609 -1164Q2673 -1044 2673 -876Q2673 -747 2634 -618Q2594 -488 2520 -373Q2445 -258 2341 -170Q2236 -83 2105 -34Q1973 14 1821 8L1803 -23L2176 212Q2239 252 2292 279Q2345 305 2394 320Q2444 335 2497 339Q2551 342 2614 336L2601 381Q2556 396 2506 409Q2457 421 2405 429Q2353 436 2301 436Q2218 436 2155 419Q2092 401 2034 364Q1977 327 1909 270ZM1516 -433Q1516 -242 1596 -146Q1676 -51 1822 -51Q1913 -51 1994 -90Q2075 -128 2145 -197Q2214 -265 2270 -354Q2325 -444 2364 -546Q2403 -647 2424 -754Q2445 -860 2445 -961Q2445 -1151 2365 -1247Q2285 -1343 2138 -1343Q2048 -1343 1966 -1304Q1885 -1265 1816 -1197Q1746 -1128 1691 -1039Q1636 -950 1597 -848Q1557 -746 1537 -640Q1516 -534 1516 -433Z"/></svg></a>
+      <nav aria-label="Main">
+        <ul class="menu">
+          <li><a href="#work">Work</a></li>
+          <li class="system-nav"><a href="#systems">Systems</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#elsewhere">Elsewhere</a></li>
+        </ul>
+        <span aria-hidden="true" class="divider"></span>
+        <button type="button" hidden class="mode" aria-label="Dark mode" aria-pressed="false">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true"><path d="M20.55 14.42A8.9 8.9 0 0 1 9.58 3.45a8.9 8.9 0 1 0 10.97 10.97Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>
+        </button>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>Zeeshan <em>Qureshi</em></h1>
+          <p class="pitch">I build data infrastructure, developer&nbsp;tools, and engineering teams.</p>
+          <p class="location">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linejoin="round"><path d="M20 10c0 5.3-6.05 10.7-7.65 12a.56.56 0 0 1-.7 0C10.05 20.7 4 15.3 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+            San Francisco, CA
+            <time class="local" hidden title="Local time in San Francisco"></time>
+          </p>
+        </div>
+        <img class="view" src="/bay.webp" width="1056" height="528" alt="An engraving of the Golden Gate Bridge seen from the Marin Headlands." fetchpriority="high">
+      </div>
+      <section class="chapter work" id="work" aria-labelledby="work-heading">
+        <h2 id="work-heading">Work</h2>
+        <div>
+          <article class="job">
+            <svg aria-hidden="true" class="logo composio" viewBox="0 0 256 297" width="32" height="32" xmlns="http://www.w3.org/2000/svg"><path d="m152.928 1.72l.685.299l89.596 41.38C251.07 46.944 256 54.796 256 63.322V98.37c0 12.785-10.89 22.883-23.612 21.9l-101.453-7.573v71.251l101.438-7.573l1.189-.06c12.183-.298 22.433 9.541 22.362 21.888l-.001 13.984l.045.283c.039.388.024.772-.04 1.142l-.004 19.638c0 8.592-5.057 16.328-12.776 19.917l-89.518 41.301c-14.593 6.758-31.182-3.882-31.182-19.917l-.003-30.889l-37.3 7.633c-13.608 2.794-26.402-7.648-26.402-21.536l-.003-31.916l-35.13 2.63C10.908 201.37 0 191.304 0 178.57v-60.497c0-12.79 10.899-22.892 23.625-21.9l35.115 2.62l.003-31.908c0-13.888 12.793-24.33 26.398-21.536l37.304 7.627l.003-31.026c0-15.732 16.08-26.253 30.48-20.23m80.106 183.117l-102.1 7.62v40.807l116.503-23.826l.002-11.267l-.013-.72c-.35-7.404-6.838-13.203-14.392-12.614M67.23 107.934V188.7l55.219-4.12v-72.52zm63.705-44.557v40.808l102.085 7.62l.74.04c7.465.181 13.754-5.862 13.754-13.476l-.002-11.152z"/></svg>
+            <div>
+              <h3><a href="https://composio.dev/">Composio</a><span class="current">Current</span></h3>
+              <p>I lead engineering across San Francisco and India.</p>
+            </div>
+          </article>
+          <article class="job">
+            <svg aria-hidden="true" class="logo dbt" viewBox="0 0 256 256" width="32" height="32" xmlns="http://www.w3.org/2000/svg"><path fill="#ff694a" d="M245.121 10.647c6.018 5.787 9.953 13.425 10.879 21.758c0 3.472-.926 5.787-3.01 10.185c-2.082 4.397-27.775 48.839-35.413 61.106c-4.398 7.176-6.713 15.74-6.713 24.072c0 8.565 2.315 16.898 6.713 24.073c7.638 12.268 33.33 56.94 35.414 61.338c2.083 4.398 3.009 6.48 3.009 9.953c-.926 8.333-4.63 15.971-10.647 21.526c-5.787 6.018-13.425 9.953-21.527 10.648c-3.471 0-5.786-.926-9.953-3.01s-49.533-27.08-61.8-34.719c-.927-.463-1.852-1.157-3.01-1.62L88.42 180.08c1.388 11.573 6.48 22.683 14.813 30.784c1.62 1.62 3.24 3.01 5.093 4.398c-1.39.694-3.01 1.39-4.398 2.315c-12.268 7.638-56.94 33.33-61.338 35.414c-4.398 2.083-6.481 3.009-10.185 3.009c-8.333-.926-15.971-4.63-21.526-10.647C4.86 239.566.926 231.928 0 223.595c.231-3.472 1.157-6.944 3.01-9.953c2.082-4.398 27.775-49.07 35.413-61.338c4.398-7.176 6.713-15.508 6.713-24.072s-2.315-16.898-6.713-24.073C30.785 91.429 4.861 46.756 3.009 42.358C1.157 39.348.231 35.877 0 32.405c.926-8.333 4.63-15.971 10.647-21.758C16.434 4.63 24.072.926 32.405 0c3.472.231 6.944 1.157 10.185 3.01c3.703 1.62 36.34 20.6 53.7 30.784l3.934 2.315q2.083 1.388 3.472 2.083l1.852 1.157l61.8 36.571c-1.388-13.888-8.563-26.618-19.674-35.182c1.39-.694 3.01-1.39 4.398-2.315c12.268-7.638 56.94-33.562 61.338-35.414C216.42 1.157 219.891.231 223.595 0a35.43 35.43 0 0 1 21.526 10.647m-113.88 133.787l13.193-13.194c1.852-1.851 1.852-4.629 0-6.48l-13.194-13.194c-1.851-1.852-4.629-1.852-6.48 0l-13.194 13.194c-1.852 1.851-1.852 4.629 0 6.48l13.194 13.194c1.62 1.62 4.629 1.62 6.48 0"/></svg>
+            <div>
+              <h3>dbt Labs</h3>
+              <p>I led dbt open source and set up the company’s India offices.</p>
+            </div>
+          </article>
+          <article class="job">
+            <svg aria-hidden="true" class="logo shopify" viewBox="0 0 256 292" width="32" height="32" xmlns="http://www.w3.org/2000/svg"><path fill="#95bf46" d="M223.774 57.34c-.201-1.46-1.48-2.268-2.537-2.357a19614 19614 0 0 0-23.383-1.743s-15.507-15.395-17.209-17.099c-1.703-1.703-5.029-1.185-6.32-.805c-.19.056-3.388 1.043-8.678 2.68c-5.18-14.906-14.322-28.604-30.405-28.604c-.444 0-.901.018-1.358.044C129.31 3.407 123.644.779 118.75.779c-37.465 0-55.364 46.835-60.976 70.635c-14.558 4.511-24.9 7.718-26.221 8.133c-8.126 2.549-8.383 2.805-9.45 10.462C21.3 95.806.038 260.235.038 260.235l165.678 31.042l89.77-19.42S223.973 58.8 223.775 57.34M156.49 40.848l-14.019 4.339c.005-.988.01-1.96.01-3.023c0-9.264-1.286-16.723-3.349-22.636c8.287 1.04 13.806 10.469 17.358 21.32m-27.638-19.483c2.304 5.773 3.802 14.058 3.802 25.238c0 .572-.005 1.095-.01 1.624c-9.117 2.824-19.024 5.89-28.953 8.966c5.575-21.516 16.025-31.908 25.161-35.828m-11.131-10.537c1.617 0 3.246.549 4.805 1.622c-12.007 5.65-24.877 19.88-30.312 48.297l-22.886 7.088C75.694 46.16 90.81 10.828 117.72 10.828"/><path fill="#5e8e3e" d="M221.237 54.983a19614 19614 0 0 0-23.383-1.743s-15.507-15.395-17.209-17.099c-.637-.634-1.496-.959-2.394-1.099l-12.527 256.233l89.762-19.418S223.972 58.8 223.774 57.34c-.201-1.46-1.48-2.268-2.537-2.357"/><path fill="#fff" d="m135.242 104.585l-11.069 32.926s-9.698-5.176-21.586-5.176c-17.428 0-18.305 10.937-18.305 13.693c0 15.038 39.2 20.8 39.2 56.024c0 27.713-17.577 45.558-41.277 45.558c-28.44 0-42.984-17.7-42.984-17.7l7.615-25.16s14.95 12.835 27.565 12.835c8.243 0 11.596-6.49 11.596-11.232c0-19.616-32.16-20.491-32.16-52.724c0-27.129 19.472-53.382 58.778-53.382c15.145 0 22.627 4.338 22.627 4.338"/></svg>
+            <div>
+              <h3>Shopify</h3>
+              <p class="tech">I spent most of my twenties building data infrastructure at Shopify. I worked with Spark, Kafka, Presto, Parquet, dbt, Nginx, OpenResty, K8s, eBPF, and <span class="hudi"><button class="tooltip-trigger" aria-controls="hudi-note" aria-expanded="false" type="button" aria-describedby="hudi-note" title="We explored Hudi with Vinoth and the Uber team early on, but never fully deployed it in production at Shopify.">Hudi</button><span id="hudi-note" class="tip" role="tooltip" hidden>We explored Hudi with Vinoth and the Uber team early on, but never fully deployed it in production at Shopify.</span></span>.</p>
+            </div>
+          </article>
+          <div class="earlier">
+            <span class="small-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"><path d="M4.4 4.1v4.7h4.7"/><path d="M4.7 8.3a8.5 8.5 0 1 1-.8 6.1M12 7.3V12l3.2 1.9"/></svg></span>
+            <p>Earlier in my career, I worked at <strong>AWS</strong> and <strong>Google</strong>.</p>
+          </div>
+        </div>
+      </section>
+      <section class="chapter projects" id="systems" aria-labelledby="systems-heading">
+        <h2 id="systems-heading">Shopify systems</h2>
+        <div class="index">
+          <details class="entry" id="monorail">
+            <summary><span class="entry-name">Monorail</span><span class="entry-type">Structured logging</span><span class="expander" aria-hidden="true"></span></summary>
+            <div class="story">
+              <p>I built Shopify’s structured logging system. It became the foundation for <a href="https://shopify.engineering/managing-pii-shopify-scale">GDPR and CCPA compliance</a> across our streaming data.</p>
+              <p>We generated SDKs for Ruby, Go, Python, and TypeScript. Our edge SDK also exposed a pixel endpoint that worked from any language. I worked with the privacy team on how to tokenize and redact data, and they implemented those changes.</p>
+              <p class="references"><a href="https://shopify.engineering/shopify-made-patterns-in-our-rails-apps">Monorail at Shopify Engineering</a></p>
+            </div>
+          </details>
+          <details class="entry" id="trekkie">
+            <summary><span class="entry-name">Trekkie</span><span class="entry-type">Storefront analytics</span><span class="expander" aria-hidden="true"></span></summary>
+            <div class="story">
+              <p>I built Shopify’s storefront analytics system. Trekkie gave us one interface for tracking pixels and used tree shaking to ship only the JavaScript each store needed.</p>
+              <p>Data scientists could click through a storefront to define a funnel, then compare it with live clickstream data. Trekkie collected clicks, scrolls, and page changes for analysis after the fact.</p>
+              <p>With Monorail, we defined events up front, annotated each field with its type and privacy requirements, and collected only what we needed.</p>
+              <p class="references"><a href="https://medium.com/bigeye/real-oh-damn-moments-from-data-engineers-d900f1961c14">On building Trekkie, in Bigeye</a></p>
+            </div>
+          </details>
+          <details class="entry" id="seamster">
+            <summary><span class="entry-name">Seamster</span><span class="entry-type">SQL modeling with dbt</span><span class="expander" aria-hidden="true"></span></summary>
+            <div class="story">
+              <p>I built Shopify’s SQL modeling system on top of dbt in collaboration with the dbt team. Michelle Ark and I talked about that work on the <a href="https://www.dataengineeringpodcast.com/episodepage/how-shopify-is-building-their-production-data-warehouse-using-dbt">Data Engineering Podcast</a>.</p>
+              <p class="references"><a href="https://shopify.engineering/build-production-grade-workflow-sql-modelling">How we modeled data at Shopify</a></p>
+            </div>
+          </details>
+          <details class="entry" id="merlin">
+            <summary><span class="entry-name">Merlin</span><span class="entry-type">Machine learning platform</span><span class="expander" aria-hidden="true"></span></summary>
+            <div class="story">
+              <p>I kicked off Merlin, Shopify’s second-generation machine learning platform.</p>
+              <p class="references"><a href="https://shopify.engineering/merlin-shopify-machine-learning-platform">The Magic of Merlin</a></p>
+            </div>
+          </details>
+          <details class="entry" id="slinky">
+            <summary><span class="entry-name">Slinky</span><span class="entry-type">Real-time query engine · Research</span><span class="expander" aria-hidden="true"></span></summary>
+            <div class="story">
+              <p>Michelle Ark and I worked on an in-memory query engine that let us slice behavioral data and compare funnels in real time.</p>
+              <p class="references"><a href="https://www.cs.toronto.edu/dcs/graddocs/mscac/ARIA_2018.pdf#page=31">Research abstract (PDF)</a><span class="patents">Patents <a href="https://patents.google.com/patent/US11341146B2/en" aria-label="Patent on funnel queries across multiple data partitions">1</a> and <a href="https://patents.google.com/patent/US11341149B2/en" aria-label="Patent on bitmap filtering for funnel queries">2</a></span></p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="chapter about" id="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">About</h2>
+        <div class="about-flex">
+          <div class="bio">
+            <p>I grew up in Lucknow, India. I studied computer science at the University of Toronto and spent most of my adult life in the city.</p>
+            <p>I now call San Francisco home.</p>
+          </div>
+          <figure class="stamps" aria-label="Illustrated stamps from Lucknow, Toronto, and San Francisco">
+            <span class="stamp"><span><img src="/cities.webp" loading="lazy" alt="Rumi Darwaza, Lucknow" width="90" height="90"></span></span>
+            <span class="stamp"><span><img src="/cities.webp" loading="lazy" alt="The Toronto waterfront" width="90" height="90"></span></span>
+            <span class="stamp"><span><img src="/cities.webp" loading="lazy" alt="San Francisco’s Painted Ladies" width="90" height="90"></span></span>
+          </figure>
+        </div>
+      </section>
+    </main>
+    <footer id="elsewhere" class="chapter elsewhere">
+      <h2 id="elsewhere-heading">Elsewhere</h2>
+      <div class="contact">
+        <nav class="social" aria-labelledby="elsewhere-heading">
+          <a rel="me" href="https://github.com/zqureshi">GitHub</a>
+          <a rel="me" href="https://www.linkedin.com/in/zeeshanq/">LinkedIn</a>
+          <a rel="me" href="https://x.com/zeeshanq" aria-label="Twitter, @zeeshanq">Twitter</a>
+          <a rel="me" href="https://til.zqureshi.in/">Notes</a>
+        </nav>
+        <p class="email">mail <i>at</i> zqureshi <i>dot</i> in</p>
+      </div>
+    </footer>
+  </div>
+  <script>
+    (() => {
+      const now = document.querySelector('.local');
+      const time = new Intl.DateTimeFormat('en-US', {timeZone:'America/Los_Angeles',hour:'numeric',minute:'2-digit'});
+      function update() {
+        const d = new Date();
+        now.dateTime = d.toISOString();
+        now.textContent = time.format(d);
+        now.hidden = false;
+        setTimeout(update, 60000 - (d.getTime() % 60000));
+      }
+      update();
+      const hudi = document.querySelector('.hudi');
+      const button = hudi.querySelector('button');
+      const tip = hudi.querySelector('.tip');
+      let locked = false;
+      button.removeAttribute('title');
+      const display = (on) => {
+        tip.hidden = !on;
+        button.setAttribute('aria-expanded',String(on));
+        if (on) {
+          const room = hudi.parentElement.clientWidth - tip.offsetWidth;
+          tip.style.left = Math.max(0,Math.min(button.offsetLeft,room)) + 'px';
+          tip.style.top = button.offsetTop + button.offsetHeight + 6 + 'px';
+        } else locked = false;
+      };
+      hudi.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') display(true) });
+      hudi.addEventListener('pointerleave', () => { if (!locked) display(false) });
+      button.addEventListener('focus', () => display(true));
+      button.addEventListener('click', () => { locked = !locked; display(locked) });
+      button.addEventListener('blur', () => display(false));
+      document.addEventListener('pointerdown', e => { if (!hudi.contains(e.target)) display(false) });
+      document.addEventListener('keydown', e => { if(e.key === 'Escape') display(false) });
+      addEventListener('resize', () => display(false));
+      const reveal = () => {
+        const entry = document.getElementById(location.hash.slice(1));
+        if (entry?.matches('details.entry')) entry.open = true;
+      };
+      addEventListener('hashchange',reveal);
+      reveal();
+    })();
+  </script>
+</body>
+</html>
