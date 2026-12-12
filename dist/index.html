@@ -74,10 +74,9 @@
     .shell {width:min(68.5rem,100% - 2 * var(--side));margin-inline:auto}
     .skip {position:fixed;z-index:4;top:-10rem;left:1rem;padding:.6rem 1rem;background:var(--paper)}
     .skip:focus {top:.5rem}
-    .mast {display:flex;align-items:center;justify-content:space-between;padding-top:1.7rem;color:var(--ink)}
-    .mark {display:inline-flex;text-decoration:none;color:var(--ink);align-items:center;min-height:3rem}
-    .mark svg {display:block;height:2.8rem;width:3.6rem;overflow:visible;fill:currentColor}
+    .mast {display:flex;justify-content:flex-end;padding-top:1.7rem;color:var(--ink)}
     .mast nav,.menu {display:flex;align-items:center}
+    .mast nav {min-height:3rem}
     .menu {list-style:none;gap:clamp(1.4rem,2.9vw,2.5rem);padding:0}
     .menu a {display:flex;align-items:center;min-height:2.75rem;color:var(--body);font-size:.93rem;font-weight:480;letter-spacing:-.018em;text-decoration:none;position:relative}
     .menu a::after {position:absolute;content:'';left:0;right:0;bottom:.38rem;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .15s}
@@ -198,9 +197,8 @@
     @media(max-width:42rem) {
       :root {--side:clamp(1.25rem,6vw,2rem)}
       .mast {padding-top:1.1rem}
+      .mast nav {min-height:2.75rem}
       .system-nav {display:none}
-      .mark {min-height:2.75rem}
-      .mark svg {width:2.9rem;height:2.35rem}
       .menu {gap:clamp(1rem,4.8vw,2rem)}
       .menu a {font-size:.91rem;min-height:2.75rem}
       .divider {margin-inline:1.2rem .65rem}
@@ -241,7 +239,6 @@
       .email {margin-top:1.05rem}
     }
     @media(max-width:24rem) {
-      .mark svg {width:2.46rem}
       .menu {gap:.95rem}
       .menu a {font-size:.86rem}
       .divider {margin-inline:.8rem .25rem}
@@ -268,7 +265,6 @@
   <a class="skip" href="#main">Skip to content</a>
   <div class="shell" id="top">
     <header class="mast">
-      <a href="#top" class="mark" aria-label="Zeeshan Qureshi, home"><svg viewBox="-45 -1535 2840 2050" aria-hidden="true"><path d="M1476 -1393 1469 -1368 286 -41 209 -76H899L1198 -402L1227 -390L1023 57H1004L892 0H-4L3 -25L1187 -1354L1331 -1317H605L290 -985L263 -1002L480 -1459H498L608 -1393ZM1909 270 1482 -76Q1420 -127 1377 -191Q1333 -256 1310 -337Q1287 -418 1287 -517Q1287 -653 1328 -785Q1369 -916 1445 -1030Q1521 -1144 1626 -1231Q1730 -1318 1858 -1367Q1986 -1416 2131 -1416Q2301 -1416 2423 -1350Q2544 -1285 2609 -1164Q2673 -1044 2673 -876Q2673 -747 2634 -618Q2594 -488 2520 -373Q2445 -258 2341 -170Q2236 -83 2105 -34Q1973 14 1821 8L1803 -23L2176 212Q2239 252 2292 279Q2345 305 2394 320Q2444 335 2497 339Q2551 342 2614 336L2601 381Q2556 396 2506 409Q2457 421 2405 429Q2353 436 2301 436Q2218 436 2155 419Q2092 401 2034 364Q1977 327 1909 270ZM1516 -433Q1516 -242 1596 -146Q1676 -51 1822 -51Q1913 -51 1994 -90Q2075 -128 2145 -197Q2214 -265 2270 -354Q2325 -444 2364 -546Q2403 -647 2424 -754Q2445 -860 2445 -961Q2445 -1151 2365 -1247Q2285 -1343 2138 -1343Q2048 -1343 1966 -1304Q1885 -1265 1816 -1197Q1746 -1128 1691 -1039Q1636 -950 1597 -848Q1557 -746 1537 -640Q1516 -534 1516 -433Z"/></svg></a>
       <nav aria-label="Main">
         <ul class="menu">
           <li><a href="#work">Work</a></li>
