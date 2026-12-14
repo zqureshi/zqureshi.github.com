@@ -29,7 +29,7 @@ Python’s server lets you preview [the 404 page](http://localhost:8000/404.html
 - **Introduction and work.** Update the visible copy and check the page title, description, and Open Graph metadata in `<head>`. The `.current` span marks the current role.
 - **Shopify systems.** Each project uses a native `<details class="entry">` element. Its `<summary>` holds the name and category. The `.story` block contains the description and references. Keep existing IDs stable so shared links still open the right project. The script at the end of the page opens a matching entry on initial load and on `hashchange`.
 - **Hudi note.** Keep the button’s `title` and the text in `#hudi-note` identical. JavaScript removes the native title once the interactive tooltip takes over.
-- **Elsewhere.** The footer contains the GitHub, LinkedIn, Twitter, and Notes links. Keep the email as plain text with italic *at* and *dot* separators. Leave out `mailto:` links and hidden copies of the address.
+- **Elsewhere.** The footer contains the GitHub, LinkedIn, Twitter, and TILs links. Keep the email as plain text with italic *at* and *dot* separators. Leave out `mailto:` links and hidden copies of the address.
 
 ## Keep the README in sync
 

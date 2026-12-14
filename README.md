@@ -98,6 +98,6 @@ I now call San Francisco home.
 
 ## Elsewhere
 
-[GitHub](https://github.com/zqureshi) · [LinkedIn](https://www.linkedin.com/in/zeeshanq/) · [Twitter](https://x.com/zeeshanq) · [Notes](https://til.zqureshi.in/)
+[GitHub](https://github.com/zqureshi) · [LinkedIn](https://www.linkedin.com/in/zeeshanq/) · [Twitter](https://x.com/zeeshanq) · [TILs](https://til.zqureshi.in/)
 
 mail *at* zqureshi *dot* in
